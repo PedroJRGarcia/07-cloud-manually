@@ -1,10 +1,14 @@
 import { CharacterEntityApi } from './character-collection.api-model';
 import axios from 'axios';
 
-const url = '/api/character';
+const url = 'https://rickandmortyapi.com/api/character';
 
-export const getCharacterCollection = async (page: number = 1): Promise<CharacterEntityApi[]> => {
-  const { data } = await axios.get<{ results: CharacterEntityApi[] }>(`${url}?page=${page}`);
+export const getCharacterCollection = async (
+  page: number = 1
+): Promise<CharacterEntityApi[]> => {
+  const { data } = await axios.get<{ results: CharacterEntityApi[] }>(
+    `${url}?page=${page}`
+  );
   return data.results;
 };
 
